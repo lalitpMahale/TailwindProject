@@ -4,6 +4,7 @@
 import './App.css'
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero";
+import Products from './components/Products.jsx';
 
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
     <>
         <Navbar/>
         <Hero/>
+        <Products/>
 </>
   )
 }

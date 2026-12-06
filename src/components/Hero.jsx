@@ -2,8 +2,9 @@
 import Image1 from '../assets/women.png';
 import Image2 from '../assets/Sale.png';
 import Image3 from '../assets/shopping.png';
+import { useRef } from 'react';
 
-import React, { useState , useEffect } from 'react';
+// import React, { useState , useEffect } from 'react';
 
 const ImagesList = [
     {
@@ -32,68 +33,66 @@ const ImagesList = [
 
 const Hero = () => {
 
-
-    const [current , setCurrent] = useState(0)
-
+    const sliderRef = useRef(null);
 
 
-    // Nest Slide 
+    // const slide = (direction) => {
+    //     sliderRef.current.scrollBy({
+    //         left: direction * 300,
+    //         behavior: "smooth",
+    //     })
+    // }
+   
+    const slide = (direction) =>{
+        const slider = sliderRef.current;
+        if (!slider) return;
+        const ImagesList = slider.querySelector(".hero-card");
 
-    const nextSlide = () =>{
-        setCurrent((prev) =>
-            prev === ImagesList.length  - 1 ? 0 : prev + 1 
-        );
+        if (!ImagesList) return;
+
+        const cardWidth = ImagesList.offsetWidth + 20;
+
+        slider.scrollBy({
+            left: direction * cardWidth * 2,
+            behavior :"smooth",
+        });
+
+
     }
+    
 
 
-    // Previous slide 
-
-    const prevSlide = () => {
-        setCurrent((prev) => 
-        prev === 0 ? ImagesList.length - 1 : prev -1 
-    );
-    }
-
-    // Auto Slide
-    useEffect(() => {
-        const interval = setInterval(nextSlide, 3000);
-
-        return () => clearInterval(interval);
-    }, []);
 
  
   return (
-      <div className="relative overflow-hidden -z-10 min-h-[550px] sm:min-h-[650px] bg-gray-100 flex justify-center items-center">
+      <div className="relative overflow-hidden  min-h-[550px] sm:min-h-[650px] bg-gray-100 flex justify-center items-center">
 
         {/*background pattern*/}
      <div className="h-[700px] w-[700px] bg-primary/30 absolute -top-1/2  rounded-2xl right-0 rotate-45 -z-9">
 
      </div>
         {/*hero section*/}
-
-        <div className="container pb-8 sm:pb-0">
-           
-
-                 {
-                    ImagesList.map((data)=>(
-                        <div key={data.id}>
-
-                             {/* Previous Button */}
-            <button
-                onClick={prevSlide}
+ 
+            <button  type='button'
+                onClick={()=>slide(-1)}
                 className="absolute left-5 top-1/2 -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg"
             >
                 ❮
             </button>
+        <div 
+            ref={sliderRef}
+            className=" flex gap-5 overflow-x-auto scroll-smooth scroll scrollbar-hide ">
+           
 
-             {/* Next Button */}
-            <button
-                onClick={nextSlide}
-                className="absolute right-5 top-1/2 -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg"
-            >
-                ❯
-            </button>
-                        
+                 {
+                    ImagesList.map((data)=>(
+                        <div key={data.id}
+                        className='hero-card  min-w-[100%]'>
+
+                            
+           
+
+            
             
                             <div  className="grid grid-cols-1 sm:grid-cols-2">
                                 {/*text contain section */}
@@ -123,6 +122,16 @@ const Hero = () => {
 
 
          </div>
+
+          {/* Next Button */}
+            <button
+                type='button'
+                onClick={()=> slide(1)}
+                className="absolute right-5 top-1/2 -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg"
+            >
+                ❯
+            </button>
+                        
 
         </div>
 
